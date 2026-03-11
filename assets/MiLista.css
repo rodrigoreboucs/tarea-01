@@ -1,0 +1,504 @@
+.mi-lista {
+  max-width: 600px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  padding: 20px;
+}
+
+h1 {
+  color: #333;
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 1.8em;
+}
+
+.input-group {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 10px;
+  border: 2px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 0.95em;
+  transition: border-color 0.3s;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: #FFD700;
+}
+
+button {
+  padding: 10px 20px;
+  background: #FFD700;
+  color: #000;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s;
+  font-size: 0.95em;
+}
+
+button:hover {
+  background: #FFC700;
+}
+
+.stats {
+  text-align: center;
+  margin-bottom: 15px;
+  padding: 8px;
+  background: #f5f5f5;
+  border-radius: 8px;
+  color: #666;
+  font-size: 0.9em;
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.empty-message {
+  text-align: center;
+  color: #999;
+  padding: 40px;
+  font-style: italic;
+}
+
+.task-item-wrapper {
+  position: relative;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #f9f9f9;
+  border-radius: 6px;
+  border-left: 3px solid #FFD700;
+  transition: all 0.3s;
+  font-size: 0.95em;
+}
+
+.task-item:hover {
+  background: #f0f0f0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.task-item.completada {
+  border-left-color: #4caf50;
+  opacity: 0.7;
+}
+
+.task-item.completada .task-text {
+  text-decoration: line-through;
+  color: #999;
+}
+
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: #FFD700;
+  flex-shrink: 0;
+}
+
+.task-text {
+  flex: 1;
+  color: #333;
+  font-size: 0.95em;
+}
+
+.task-asignado {
+  background: #e3f2fd;
+  color: #1976d2;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.85em;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-x-asignado {
+  background: none;
+  border: none;
+  color: #1976d2;
+  cursor: pointer;
+  padding: 0;
+  font-size: 0.9em;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  transition: color 0.2s, opacity 0.2s;
+  opacity: 0;
+}
+
+.task-asignado:hover .btn-x-asignado {
+  opacity: 1;
+}
+
+.btn-x-asignado:hover {
+  color: #d32f2f;
+}
+
+.delete-btn {
+  padding: 6px 10px;
+  background: #FFD700;
+  color: #000;
+  font-size: 0.85em;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.delete-btn:hover {
+  background: #FFC700;
+}
+
+/* Modal de Comentarios */
+.modal-comentarios {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border: 2px solid #FFD700;
+  border-radius: 8px;
+  margin-top: 2px;
+  padding: 12px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+  z-index: 100;
+  min-width: 300px;
+  pointer-events: auto;
+  font-size: 0.9em;
+}
+
+.modal-header {
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #FFD700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h3 {
+  margin: 0;
+  color: #333;
+  font-size: 1em;
+}
+
+.badge-completada {
+  background: #4caf50;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85em;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.comentarios-list {
+  max-height: 200px;
+  overflow-y: auto;
+  margin-bottom: 12px;
+  padding: 10px 0;
+  border: 1px solid #eee;
+  border-radius: 4px;
+}
+
+.sin-comentarios {
+  text-align: center;
+  color: #999;
+  font-style: italic;
+  padding: 20px;
+}
+
+.comentario {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  background: #f5f5f5;
+  border-radius: 4px;
+  border-left: 3px solid #FFD700;
+}
+
+.comentario p {
+  flex: 1;
+  margin: 0;
+  color: #333;
+  font-size: 0.95em;
+}
+
+.delete-comment {
+  padding: 4px 8px;
+  background: #ff6b6b;
+  color: white;
+  font-size: 0.8em;
+  margin: 0;
+  border: none;
+  min-width: unset;
+}
+
+.delete-comment:hover {
+  background: #ff5252;
+}
+
+.agregar-comentario {
+  display: flex;
+  gap: 8px;
+}
+
+.agregar-comentario input {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  font-size: 0.95em;
+}
+
+.agregar-comentario input:focus {
+  outline: none;
+  border-color: #FFD700;
+}
+
+.agregar-comentario button {
+  padding: 8px 12px;
+  background: #FFD700;
+  color: #000;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.2em;
+  margin: 0;
+}
+
+.agregar-comentario button:hover {
+  background: #FFC700;
+}
+
+.tarea-completada-aviso {
+  padding: 12px;
+  background: #f0f0f0;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  text-align: center;
+  color: #666;
+  font-style: italic;
+  font-size: 0.95em;
+}
+
+.asignacion-section {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #eee;
+}
+
+.asignacion-section label {
+  display: block;
+  font-weight: bold;
+  color: #333;
+  font-size: 0.9em;
+  margin-bottom: 6px;
+}
+
+.asignados-list {
+  max-height: 120px;
+  overflow-y: auto;
+  margin-bottom: 10px;
+  padding: 8px;
+  background: #f9f9f9;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.sin-asignados {
+  text-align: center;
+  color: #999;
+  font-style: italic;
+  font-size: 0.9em;
+  padding: 8px;
+  width: 100%;
+}
+
+.asignado-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: #e3f2fd;
+  border-radius: 16px;
+  color: #1976d2;
+  font-size: 0.9em;
+  border: 1px solid #90caf9;
+  white-space: nowrap;
+}
+
+.asignado-item span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.asignado-item span::before {
+  content: '👤';
+}
+
+.delete-asignado {
+  background: none;
+  border: none;
+  color: #1976d2;
+  cursor: pointer;
+  padding: 0 4px;
+  font-size: 1.1em;
+  font-weight: bold;
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+}
+
+.delete-asignado:hover {
+  color: #d32f2f;
+}
+
+.delete-asignado:hover {
+  color: #d32f2f;
+}
+
+.input-asignado {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  font-size: 0.9em;
+  box-sizing: border-box;
+}
+
+.input-asignado:focus {
+  outline: none;
+  border-color: #FFD700;
+  box-shadow: 0 0 4px rgba(255, 215, 0, 0.3);
+}
+
+.input-asignado-group {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.input-asignado-group input {
+  flex: 1;
+}
+
+.btn-asignar {
+  padding: 8px 16px;
+  background: #FFD700;
+  color: #000;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.9em;
+  white-space: nowrap;
+  transition: background 0.3s;
+}
+
+.btn-asignar:hover {
+  background: #FFC700;
+}
+
+/* Modal de Confirmación */
+.overlay-confirmacion {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-confirmacion {
+  background: white;
+  border: 3px solid #FFD700;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  max-width: 400px;
+  text-align: center;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modal-confirmacion h2 {
+  color: #333;
+  margin-bottom: 25px;
+  font-size: 1.3em;
+}
+
+.botones-confirmacion {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.btn-cancelar,
+.btn-confirmar {
+  padding: 12px 30px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1em;
+  transition: background 0.3s;
+}
+
+.btn-cancelar {
+  background: #666;
+  color: white;
+}
+
+.btn-cancelar:hover {
+  background: #555;
+}
+
+.btn-confirmar {
+  background: #FFD700;
+  color: #000;
+}
+
+.btn-confirmar:hover {
+  background: #FFC700;
+}
